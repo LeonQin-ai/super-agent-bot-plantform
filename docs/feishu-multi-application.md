@@ -39,6 +39,11 @@ recorded retry is acknowledged without creating another task.
 
 The current deployment has one SQLite owner and one task dispatcher. An Agent
 has a persistent identity, workspace, and native light-agent memory directory.
+Task claiming skips Agents that already have a running task, allowing other
+Agents and tenants to proceed while keeping each Agent's workspace and memory
+under one task writer. This safeguard is local to the database owner; it does
+not provide cross-Platform leases or make a shared database safe for multiple
+control-plane processes with independent startup recovery.
 Each Cognitive OS task starts a disposable Worker and can recall recent
 completed exchanges from SQLite. The remaining issue work includes full
 session checkpoint/restore, separate Runtime and

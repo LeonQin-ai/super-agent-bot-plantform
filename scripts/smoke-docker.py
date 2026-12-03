@@ -143,8 +143,13 @@ def main():
     try:
         manager = start(args.sandboxd, manager_env, "sandboxd", manager_url)
         control = start(args.control, control_env, "control", control_url)
-        caps = api("GET", "/v1/runtime/capabilities")
-        assert caps["observation_scope"] == "host" and caps["docker"]["runc_available"], caps
+        def ready_capabilities():
+            snapshot = api("GET", "/v1/runtime/capabilities")
+            if snapshot["observation_scope"] == "host" and snapshot["docker"]["runc_available"]:
+                return snapshot
+            return None
+
+        caps = wait_for(ready_capabilities, "authoritative Docker capabilities", 60)
         assert caps["registry_version"] > 0
         first_version = caps["registry_version"]
         agent = api("POST", "/v1/agents", {"tenant_id": "linux-smoke"}, 201)["agent_id"]

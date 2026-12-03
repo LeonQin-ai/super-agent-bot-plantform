@@ -202,7 +202,9 @@ func (s *SQLite) ClaimNextTask(ctx context.Context) (model.Task, error) {
 	if err != nil { return model.Task{}, err }
 	defer tx.Rollback()
 	var id string
-	err = tx.QueryRowContext(ctx, "SELECT id FROM tasks WHERE state='QUEUED' ORDER BY created_at,id LIMIT 1").Scan(&id)
+	err = tx.QueryRowContext(ctx, `SELECT q.id FROM tasks q WHERE q.state='QUEUED'
+AND NOT EXISTS (SELECT 1 FROM tasks active WHERE active.agent_id=q.agent_id AND active.state='RUNNING')
+ORDER BY q.created_at,q.id LIMIT 1`).Scan(&id)
 	if errors.Is(err, sql.ErrNoRows) { return model.Task{}, ErrNotFound }
 	if err != nil { return model.Task{}, err }
 	res, err := tx.ExecContext(ctx, "UPDATE tasks SET state='RUNNING',updated_at=? WHERE id=? AND state='QUEUED'", timestamp(), id)
