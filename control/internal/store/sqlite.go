@@ -60,6 +60,11 @@ CREATE TABLE IF NOT EXISTS schedules (
  id TEXT PRIMARY KEY, content TEXT NOT NULL, minutes INTEGER NOT NULL CHECK(minutes>0), next_run INTEGER NOT NULL
 );
 CREATE TABLE IF NOT EXISTS broadcasts (request_id TEXT PRIMARY KEY, content TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS reply_delivery (
+ task_id TEXT PRIMARY KEY REFERENCES tasks(id), attempts INTEGER NOT NULL DEFAULT 0,
+ next_attempt INTEGER NOT NULL DEFAULT 0, delivered INTEGER NOT NULL DEFAULT 0
+);
+CREATE INDEX IF NOT EXISTS idx_reply_delivery_pending ON reply_delivery(next_attempt,task_id) WHERE delivered=0;
 CREATE INDEX IF NOT EXISTS idx_tasks_agent_completed ON tasks(agent_id, created_at DESC, id DESC) WHERE state='COMPLETED';
 CREATE TABLE IF NOT EXISTS event_inbox (
  event_id TEXT PRIMARY KEY, agent_id TEXT NOT NULL REFERENCES agents(id),
@@ -234,6 +239,7 @@ func (s *SQLite) CompleteTask(ctx context.Context, id, resultText string) error 
 	if _, err = tx.ExecContext(ctx, `UPDATE agents SET state='IDLE',updated_at=?,last_active_at=?
 WHERE id=? AND state='ACTIVE'
 AND NOT EXISTS (SELECT 1 FROM tasks WHERE agent_id=? AND state='RUNNING')`, now, now, agentID, agentID); err != nil { return err }
+	if err = enqueueReply(ctx, tx, id); err != nil { return err }
 	return tx.Commit()
 }
 

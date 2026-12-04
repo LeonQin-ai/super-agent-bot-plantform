@@ -47,9 +47,17 @@ control-plane processes with independent startup recovery.
 Each Cognitive OS task starts a disposable Worker and can recall recent
 completed exchanges from SQLite. The remaining issue work includes full
 session checkpoint/restore, separate Runtime and
-Worker quotas, durable reply retries, remote node leases and cross-Platform
+Worker quotas, remote node leases and cross-Platform
 failover. Validate those paths with separate Platform hosts and at least one
 virtual and one physical execution node.
+
+Feishu terminal results now enqueue reply delivery in the same SQLite transaction.
+Failed delivery retries after 30 seconds with exponential backoff capped at 30
+minutes, retaining the original application route, message ID and task idempotency
+key. Restarting the dispatcher resumes pending replies without re-running the
+Agent task. Replies already terminal before this migration are not backfilled.
+Delivery uses at-least-once attempts; duplicate suppression also depends on the
+Feishu API's idempotency retention window. A single database owner remains required.
 
 For capacity planning, 6 billion registered identities across 4,096 logical
 shards would average about 1.46 million identities per shard. At an assumed

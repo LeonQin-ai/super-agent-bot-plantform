@@ -125,24 +125,6 @@ func (d *Dispatcher) dispatchMessage(parent context.Context, task model.Task) bo
 		}
 		return true
 	}
-	if payload.Source != "feishu" || payload.MessageID == "" || parent.Err() != nil {
-		return true
-	}
-	replyCtx, replyDone := context.WithTimeout(parent, 22*time.Second)
-	defer replyDone()
-	switch {
-	case payload.FeishuRoute != "" && d.scopedReply != nil:
-		err = d.scopedReply(replyCtx, payload.FeishuRoute, payload.MessageID, task.ID, answer)
-	case payload.FeishuRoute == "" && d.reply != nil:
-		err = d.reply(replyCtx, payload.MessageID, task.ID, answer)
-	default:
-		return true
-	}
-	if err != nil {
-		d.logger.Warn("Feishu task reply failed", "task_id", task.ID, "error", err)
-	} else {
-		d.logger.Info("Feishu task reply delivered", "task_id", task.ID)
-	}
 	return true
 }
 

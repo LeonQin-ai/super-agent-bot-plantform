@@ -31,6 +31,8 @@ type Store interface {
 	RemoveSchedule(context.Context,string) error
 	CreateTask(context.Context, string, string, string) (model.Task, error)
 	GetTask(context.Context, string) (model.Task, error)
+	PendingReplies(context.Context, int64) ([]Reply, error)
+	RecordReplyAttempt(context.Context, string, bool, int64) error
 	RecentMessageTurns(context.Context, model.Task) ([]model.MessageTurn, error)
 	CancelTask(context.Context, string) (model.Task, error)
 	ClaimNextTask(context.Context) (model.Task, error)

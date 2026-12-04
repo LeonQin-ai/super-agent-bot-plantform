@@ -262,6 +262,11 @@ See [security boundaries](docs/security-boundaries.md) and [execution policy](do
 
 ## Documentation and source
 
+The [native memory learning demo](docs/learning-demo.md) verifies that a fresh
+real Worker can recall a randomly generated rule after training, with an empty
+workspace and no conversation history. It records an asciicast timeline and
+machine-readable evidence, and fails when recall cannot be verified.
+
 | Topic | Reference |
 |---|---|
 | Architecture and milestones | [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) |

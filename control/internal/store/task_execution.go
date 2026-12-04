@@ -35,6 +35,7 @@ AND NOT EXISTS (SELECT 1 FROM tasks WHERE tasks.agent_id=agents.id AND tasks.sta
 	if err != nil {
 		return err
 	}
+	if err = enqueueReply(ctx, tx, id); err != nil { return err }
 	return tx.Commit()
 }
 

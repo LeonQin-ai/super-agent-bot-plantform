@@ -64,6 +64,20 @@ func (d *Dispatcher) cleanupWorkers(ctx context.Context) error {
 }
 
 func (d *Dispatcher) Run(ctx context.Context) {
+	repliesDone := make(chan struct{})
+	go func() {
+		defer close(repliesDone)
+		ticker := time.NewTicker(time.Second)
+		defer ticker.Stop()
+		for ctx.Err() == nil {
+			d.deliverReplies(ctx)
+			select {
+			case <-ctx.Done(): return
+			case <-ticker.C:
+			}
+		}
+	}()
+	defer func() { <-repliesDone }()
 	ticker := time.NewTicker(250 * time.Millisecond)
 	defer ticker.Stop()
 	for ctx.Err() == nil {

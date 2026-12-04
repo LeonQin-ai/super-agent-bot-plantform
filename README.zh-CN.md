@@ -233,6 +233,10 @@ CI 已配置 Go/Rust 检查、Worker 镜像构建和 Docker 生命周期冒烟�
 
 ## 文档与代码
 
+[原生记忆学习演示](docs/learning-demo.md)使用真实 Worker 和模型，验证 Agent
+学到随机规则后，在空工作区、没有会话历史的新 Worker 中恢复规则。程序会录制
+终端时间线并输出验证报告；缺少记忆恢复证据时会明确失败。
+
 | 主题 | 文档 |
 |---|---|
 | 架构与里程碑 | [架构](docs/architecture.md) · [路线图](docs/roadmap.md) |
