@@ -238,6 +238,7 @@ CI 已配置 Go/Rust 检查、Worker 镜像构建和 Docker 生命周期冒烟�
 | 架构与里程碑 | [架构](docs/architecture.md) · [路线图](docs/roadmap.md) |
 | 执行与部署 | [Docker](docs/docker-provider.md) · [持久任务](docs/durable-execution.md) · [后端选择](docs/runtime-backends.md) |
 | 能力注册表 | [主机探测](docs/host-capability.md) · [刷新和历史](docs/capability-refresh.md) |
+| Agent Evolver | [按租户转发任务结果](docs/evolver-bridge.md) |
 | 推理集成 | [Cognitive OS 契约](docs/cognitive-os-integration.md) |
 | Firecracker | [Sandbox 部署](docs/sandbox-deployment.md) |
 | 测量结果 | [Linux 验证](docs/linux-validation-2026-11-06.md) · [Agent 容量](docs/agent-capacity-2026-11-06.md) · [复现指南](docs/agent-capacity-testing.md) |

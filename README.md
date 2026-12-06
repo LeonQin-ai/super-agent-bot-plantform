@@ -267,6 +267,7 @@ See [security boundaries](docs/security-boundaries.md) and [execution policy](do
 | Architecture and milestones | [Architecture](docs/architecture.md) · [Roadmap](docs/roadmap.md) |
 | Execution and deployment | [Docker](docs/docker-provider.md) · [Durable tasks](docs/durable-execution.md) · [Backend choices](docs/runtime-backends.md) |
 | Capability registry | [Host detection](docs/host-capability.md) · [Refresh and history](docs/capability-refresh.md) |
+| Agent Evolver | [Tenant-scoped task telemetry](docs/evolver-bridge.md) |
 | Reasoning integration | [Cognitive OS contract](docs/cognitive-os-integration.md) |
 | Firecracker | [Sandbox deployment](docs/sandbox-deployment.md) |
 | Measurements | [Linux verification](docs/linux-validation-2026-11-06.md) · [Agent capacity](docs/agent-capacity-2026-11-06.md) · [Reproduction](docs/agent-capacity-testing.md) |
